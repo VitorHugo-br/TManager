@@ -1,12 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Text.Json;
+using TManager.Api.Interfaces;
+using TManager.utils;
 
 namespace TManager.ViewModels.Pages;
 
 public partial class LoginViewModel : ObservableObject
 {
     [ObservableProperty]
-    private string _username = string.Empty;
+    private string _email = string.Empty;
 
     [ObservableProperty]
     private string _password = string.Empty;
@@ -17,26 +20,37 @@ public partial class LoginViewModel : ObservableObject
     [ObservableProperty]
     private bool _hasError;
 
+    private readonly ITManagerApiConnection _apiConnection;
+
     /// <summary>
     /// Disparado quando o login é validado com sucesso.
     /// A MainWindow escuta esse evento para trocar para a tela principal.
     /// </summary>
     public event EventHandler? LoginSucceeded;
 
-    [RelayCommand]
-    private void Login()
+    public LoginViewModel(ITManagerApiConnection apiConnection)
     {
-        // TODO: substituir pela validação real (API, banco, serviço de auth, etc.)
-        if (Username == "admin" && Password == "1234")
-        {
-            HasError = false;
-            ErrorMessage = string.Empty;
-            LoginSucceeded?.Invoke(this, EventArgs.Empty);
-        }
-        else
+        _apiConnection = apiConnection;
+    }
+
+    [RelayCommand]
+    private async Task Login()
+    {
+        var token = await _apiConnection.loginAsync(Email, Password);
+        using JsonDocument doc = JsonDocument.Parse(token);
+        token = doc.RootElement.GetProperty("token").GetString() ?? string.Empty;
+
+        if (token == null)
         {
             HasError = true;
-            ErrorMessage = "Usuário ou senha inválidos.";
+            ErrorMessage = "Login failed. Please check your credentials.";
+            return;
         }
+
+        Redis.Set("token", token);
+
+        HasError = false;
+        ErrorMessage = string.Empty;
+        LoginSucceeded?.Invoke(this, EventArgs.Empty);
     }
 }
