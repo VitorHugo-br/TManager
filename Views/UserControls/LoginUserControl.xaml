@@ -12,51 +12,91 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
     </UserControl.Resources>
 
-    <Grid Background="{ui:ThemeResource ApplicationBackgroundBrush}">
-        <Border Background="{DynamicResource ControlBackgroundBrush}"
-                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
-                BorderThickness="2"
-                CornerRadius="8"
-                Padding="30,25"
-                VerticalAlignment="Center"
-                HorizontalAlignment="Center">
+    <Grid ClipToBounds="True">
+        <!-- Fundo com gradiente roxo -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#1A0B2E" Offset="0"/>
+                <GradientStop Color="#2D1B4E" Offset="0.5"/>
+                <GradientStop Color="#1A0B2E" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
 
-            <StackPanel Width="400" Height="300">
+        <!-- Formas decorativas -->
+        <Viewbox Stretch="Fill">
+            <Canvas Width="1920" Height="1080">
+                <Ellipse Width="600" Height="600"
+                         Canvas.Left="-200" Canvas.Top="-150"
+                         Fill="#7B2FF7" Opacity="0.18"/>
+
+                <Ellipse Width="450" Height="450"
+                         Canvas.Left="1650" Canvas.Top="80"
+                         Fill="#A855F7" Opacity="0.15"/>
+
+                <Ellipse Width="380" Height="380"
+                         Canvas.Left="250" Canvas.Top="850"
+                         Fill="#C084FC" Opacity="0.12"/>
+
+                <Ellipse Width="550" Height="550"
+                         Canvas.Left="1500" Canvas.Top="780"
+                         Fill="#6D28D9" Opacity="0.15"/>
+
+                <Path Stroke="#9333EA" StrokeThickness="3" Opacity="0.25"
+                      Data="M 0,400 C 500,150 900,650 1920,300"/>
+
+                <Path Stroke="#A855F7" StrokeThickness="2" Opacity="0.2"
+                      Data="M 100,950 C 600,750 1100,1050 1920,850"/>
+            </Canvas>
+        </Viewbox>
+
+        <!-- Card de login -->
+        <ui:Card VerticalAlignment="Center"
+             HorizontalAlignment="Center"
+             Background="#1E1E2E"
+             Width="Auto"
+             MinWidth="680"
+             MaxWidth="780"
+             Padding="30,25"
+             Margin="20">
+            <StackPanel HorizontalAlignment="Stretch" MinWidth="350" MaxWidth="600">
                 <ui:SymbolIcon Symbol="Notebook24" 
-                               FontSize="54" 
-                               HorizontalAlignment="Center" 
-                               Margin="0,0,0,16"
-                               Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                           FontSize="54" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,16"
+                           Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
 
                 <TextBlock Text="Acesso ao Sistema" 
-                           FontSize="24" 
-                           FontWeight="SemiBold" 
-                           HorizontalAlignment="Center" 
-                           Margin="0,0,0,20"
-                           Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}"/>
+                       FontSize="24" 
+                       FontWeight="SemiBold" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,0,0,20"
+                       Foreground="{ui:ThemeResource TextFillColorPrimaryBrush}"/>
 
                 <ui:TextBox Text="{Binding Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                            PlaceholderText="Usuário" 
-                            Icon="Person24"
-                            Margin="0,0,0,12"/>
+                        PlaceholderText="Usuário" 
+                        Icon="Person24"
+                        Margin="0,0,0,12"
+                        Height="40"/>
 
                 <ui:PasswordBox Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                                PlaceholderText="Senha" 
-                                Icon="Lock24"
-                                Margin="0,0,0,12"/>
+                            PlaceholderText="Senha"
+                            PasswordChar="•"
+                            Icon="Lock24"
+                            Margin="0,0,0,12"
+                            Height="40"/>
 
                 <TextBlock Text="{Binding ErrorMessage}" 
-                           Foreground="#E81123" 
-                           HorizontalAlignment="Center" 
-                           Margin="0,0,0,12" 
-                           Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}"/>
+                       Foreground="#E81123" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,0,0,12" 
+                       Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}"/>
 
                 <ui:Button Content="Entrar" 
-                           Command="{Binding LoginCommand}" 
-                           Appearance="Primary" 
-                           HorizontalAlignment="Stretch" 
-                           Height="36"/>
+                       Command="{Binding LoginCommand}" 
+                       Appearance="Primary" 
+                       HorizontalAlignment="Stretch" 
+                       Height="40"/>
             </StackPanel>
-        </Border>
+        </ui:Card>
     </Grid>
 </UserControl>
